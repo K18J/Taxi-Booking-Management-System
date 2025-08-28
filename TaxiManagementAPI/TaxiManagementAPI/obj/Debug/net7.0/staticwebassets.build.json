@@ -1,0 +1,11 @@
+{
+  "Version": 1,
+  "Hash": "IDtYyBt5hLrd5FjjgMMcFipOuBkahVdRscv73yyjfRc=",
+  "Source": "TaxiManagementAPI",
+  "BasePath": "_content/TaxiManagementAPI",
+  "Mode": "Default",
+  "ManifestType": "Build",
+  "ReferencedProjectsConfiguration": [],
+  "DiscoveryPatterns": [],
+  "Assets": []
+}
