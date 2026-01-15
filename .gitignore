@@ -141,3 +141,10 @@
 /TaxiManagementAPI/.vs/ProjectEvaluation/taximanagementapi.metadata.v5.2
 /TaxiManagementAPI/.vs/ProjectEvaluation/taximanagementapi.projects.v5.2
 /TaxiManagementAPI/.vs/TaxiManagementAPI/DesignTimeBuild/.dtbcache.v2
+/TaxiManagementAPI/.vs/TaxiManagementAPI/FileContentIndex/
+/TaxiManagementAPI/.vs/TaxiManagementAPI/CopilotIndices/
+/TaxiManagementAPI/.vs/TaxiManagementAPI/v17/TestStore/
+**/.vs/
+**/bin/
+**/obj/
+*.user

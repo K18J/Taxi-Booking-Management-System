@@ -1,0 +1,91 @@
+@model TBS.API.RideRequest
+@{
+    ViewData["Title"] = "Book Ride";
+}
+
+<div class="container">
+    <div class="row mb-3">
+        <div class="col">
+            <h2><i class="fas fa-plus"></i> Book a Ride</h2>
+        </div>
+        <div class="col text-end">
+            <a class="btn btn-outline-secondary" href="@Url.Action("Index", "Rides")"><i class="fas fa-arrow-left"></i> Back</a>
+        </div>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <form asp-action="Book" method="post" class="row g-3">
+                @Html.AntiForgeryToken()
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+                <h5 class="mt-3">Pick Up</h5>
+                <div class="col-md-6">
+                    <label asp-for="PickUpStreet" class="form-label"></label>
+                    <input asp-for="PickUpStreet" class="form-control" />
+                    <span asp-validation-for="PickUpStreet" class="text-danger"></span>
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="PickUpArea" class="form-label"></label>
+                    <input asp-for="PickUpArea" class="form-control" />
+                    <span asp-validation-for="PickUpArea" class="text-danger"></span>
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="PickUpCity" class="form-label"></label>
+                    <input asp-for="PickUpCity" class="form-control" />
+                    <span asp-validation-for="PickUpCity" class="text-danger"></span>
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="PickUpState" class="form-label"></label>
+                    <input asp-for="PickUpState" class="form-control" />
+                    <span asp-validation-for="PickUpState" class="text-danger"></span>
+                </div>
+
+                <h5 class="mt-3">Destination</h5>
+                <div class="col-md-6">
+                    <label asp-for="DestinationStreet" class="form-label"></label>
+                    <input asp-for="DestinationStreet" class="form-control" />
+                    <span asp-validation-for="DestinationStreet" class="text-danger"></span>
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="DestinationArea" class="form-label"></label>
+                    <input asp-for="DestinationArea" class="form-control" />
+                    <span asp-validation-for="DestinationArea" class="text-danger"></span>
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="DestinationCity" class="form-label"></label>
+                    <input asp-for="DestinationCity" class="form-control" />
+                    <span asp-validation-for="DestinationCity" class="text-danger"></span>
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="DestinationState" class="form-label"></label>
+                    <input asp-for="DestinationState" class="form-control" />
+                    <span asp-validation-for="DestinationState" class="text-danger"></span>
+                </div>
+
+                <h5 class="mt-3">Preferences</h5>
+                <div class="col-md-6">
+                    <label asp-for="RidePaymentMode" class="form-label"></label>
+                    <input asp-for="RidePaymentMode" class="form-control" />
+                    <span asp-validation-for="RidePaymentMode" class="text-danger"></span>
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="VehicleType" class="form-label"></label>
+                    <input asp-for="VehicleType" class="form-control" />
+                    <span asp-validation-for="VehicleType" class="text-danger"></span>
+                </div>
+
+                <div class="col-12 d-grid mt-3">
+                    <button class="btn btn-primary btn-lg" type="submit">
+                        <i class="fas fa-check"></i> Confirm Booking
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
+

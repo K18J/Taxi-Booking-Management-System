@@ -1,0 +1,183 @@
+@model TaxiManagementMVC.Models.RidesPageViewModel
+@{
+    ViewData["Title"] = "Rides";
+    var role = Model.Role ?? string.Empty;
+}
+
+<div class="container-fluid">
+    <div class="row mb-3">
+        <div class="col">
+            <h2><i class="fas fa-car"></i> Ride Center</h2>
+        </div>
+        <div class="col text-end">
+            @if (role.Equals("Customer", StringComparison.OrdinalIgnoreCase))
+            {
+                <a class="btn btn-primary" href="@Url.Action("Book", "Rides")">
+                    <i class="fas fa-plus"></i> Book Ride
+                </a>
+            }
+        </div>
+    </div>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success">@TempData["Success"]</div>
+    }
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger">@TempData["Error"]</div>
+    }
+    @if (!string.IsNullOrWhiteSpace(Model.Message))
+    {
+        <div class="alert alert-info">@Model.Message</div>
+    }
+
+    @if (role.Equals("Customer", StringComparison.OrdinalIgnoreCase))
+    {
+        <div class="row mb-4">
+            <div class="col-md-4">
+                <div class="card">
+                    <div class="card-header d-flex justify-content-between">
+                        <span><i class="fas fa-info-circle"></i> Current Status</span>
+                        <span class="badge bg-primary">@Model.CurrentStatus?.RideStatus ?? "N/A"</span>
+                    </div>
+                    <div class="card-body">
+                        <form asp-action="AddWallet" method="post" class="row g-2">
+                            @Html.AntiForgeryToken()
+                            <div class="col-8">
+                                <input name="Amount" class="form-control" type="number" min="1" max="10000" placeholder="Add money" required />
+                            </div>
+                            <div class="col-4 d-grid">
+                                <button class="btn btn-success" type="submit"><i class="fas fa-wallet"></i> Add</button>
+                            </div>
+                        </form>
+                        <hr />
+                        <form asp-action="Cancel" method="post" class="row g-2">
+                            @Html.AntiForgeryToken()
+                            <div class="col-4">
+                                <input name="RideId" class="form-control" type="number" placeholder="Ride Id" required />
+                            </div>
+                            <div class="col-5">
+                                <input name="Reason" class="form-control" placeholder="Reason" required />
+                            </div>
+                            <div class="col-3 d-grid">
+                                <button class="btn btn-outline-danger" type="submit"><i class="fas fa-ban"></i> Cancel</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0"><i class="fas fa-history"></i> Ride History</h5>
+            </div>
+            <div class="card-body">
+                @if (Model.CustomerHistory != null && Model.CustomerHistory.Any())
+                {
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>From</th>
+                                    <th>To</th>
+                                    <th>Payment</th>
+                                    <th>Amount</th>
+                                    <th>Rating</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var ride in Model.CustomerHistory)
+                                {
+                                    <tr>
+                                        <td>@($"{ride.PickUpStreet}, {ride.PickUpArea}, {ride.PickUpCity}")</td>
+                                        <td>@($"{ride.DestinationStreet}, {ride.DestinationArea}, {ride.DestinationCity}")</td>
+                                        <td>@ride.PayMode</td>
+                                        <td>@ride.Amount?.ToString("C")</td>
+                                        <td>@ride.Rating</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                }
+                else
+                {
+                    <div class="text-center text-muted py-4">
+                        <i class="fas fa-info-circle"></i> No rides found yet.
+                    </div>
+                }
+            </div>
+        </div>
+    }
+    else if (role.Equals("Driver", StringComparison.OrdinalIgnoreCase))
+    {
+        <div class="card mb-3">
+            <div class="card-header d-flex justify-content-between">
+                <span><i class="fas fa-bell"></i> Ride Requests</span>
+                <div class="btn-group">
+                    <form asp-action="StartRide" method="post" class="d-inline">
+                        <button class="btn btn-outline-primary btn-sm" type="submit"><i class="fas fa-play"></i> Start</button>
+                    </form>
+                    <form asp-action="CompleteRide" method="post" class="d-inline">
+                        <button class="btn btn-outline-success btn-sm" type="submit"><i class="fas fa-flag-checkered"></i> Complete</button>
+                    </form>
+                </div>
+            </div>
+            <div class="card-body">
+                @if (Model.DriverRequests != null && Model.DriverRequests.Any())
+                {
+                    <div class="table-responsive">
+                        <table class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <th>Customer</th>
+                                    <th>Pick up</th>
+                                    <th>Drop</th>
+                                    <th>Ride Token</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var request in Model.DriverRequests)
+                                {
+                                    <tr>
+                                        <td>@request.Username</td>
+                                        <td>@($"{request.PickUpStreet}, {request.PickUpArea}, {request.PickUpCity}")</td>
+                                        <td>@($"{request.DestinationStreet}, {request.DestinationArea}, {request.DestinationCity}")</td>
+                                        <td>@request.RideToken</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                }
+                else
+                {
+                    <div class="text-center text-muted py-4">
+                        <i class="fas fa-info-circle"></i> No pending ride requests.
+                    </div>
+                }
+
+                <div class="mt-3">
+                    <form asp-action="Confirm" method="post" class="row g-2">
+                        <div class="col-4">
+                            <input name="id" class="form-control" type="number" placeholder="Ride Id to accept" required />
+                        </div>
+                        <div class="col-8">
+                            <div class="btn-group">
+                                <button class="btn btn-success" type="submit"><i class="fas fa-check"></i> Accept</button>
+                                <button formaction="@Url.Action("Decline", "Rides")" class="btn btn-danger" type="submit"><i class="fas fa-times"></i> Decline</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-info">Please log in as Customer or Driver to manage rides.</div>
+    }
+</div>
+
